@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chinook Analytics</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Chinook Analytics</h1>
+
+      <div class="card">
+        <h2>Top Tracks</h2>
+        <div class="row">
+          <label>Top N:</label>
+          <input id="tracksN" type="number" min="1" max="50" value="10" />
+          <button id="loadTracks">Load</button>
+        </div>
+        <canvas id="tracksChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Top Albums</h2>
+        <div class="row">
+          <label>Top N:</label>
+          <input id="albumsN" type="number" min="1" max="50" value="10" />
+          <button id="loadAlbums">Load</button>
+        </div>
+        <canvas id="albumsChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Artist Revenue</h2>
+        <div class="row">
+          <label>Artist:</label>
+          <input id="artistName" type="text" placeholder="e.g., AC/DC" />
+          <button id="artistTracks">By Track</button>
+          <button id="artistCountries">By Country</button>
+        </div>
+        <canvas id="artistChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+        <h2>Browse Catalog</h2>
+
+        <div class="row">
+            <label>Search:</label>
+            <input id="artistSearch" type="text" placeholder="Type to filter artists..." />
+        </div>
+
+        <div class="row">
+            <label>Artist:</label>
+            <select id="artistSelect"></select>
+            <div style="margin-top: 12px;">
+                <h3 style="margin: 8px 0;">Selected Track Revenue</h3>
+                <p id="trackRevenueText" style="margin: 6px 0; color: #333;">Select a track to see revenue.</p>
+                <canvas id="trackRevenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Album:</label>
+            <select id="albumSelect" disabled></select>
+        </div>
+
+        <div class="row">
+            <label>Tracks:</label>
+            <select id="trackSelect" disabled></select>
+        </div>
+
+        <p id="catalogHint" style="margin-top: 8px; color: #555;">
+            Pick an artist → then an album → then see tracks.
+        </p>
+    </div>
+
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
